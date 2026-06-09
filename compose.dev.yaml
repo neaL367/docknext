@@ -12,8 +12,14 @@ services:
 
     volumes:
       - ./next/app:/app/app
+      - ./next/components:/app/components
+      - ./next/lib:/app/lib
+      - ./next/hooks:/app/hooks
       - ./next/public:/app/public
+      - ./next/next.config.ts:/app/next.config.ts
+      - ./next/tsconfig.json:/app/tsconfig.json
       - /app/.next
+      - /var/run/docker.sock:/var/run/docker.sock:ro
     restart: unless-stopped
     ports:
       - 3000:3000
